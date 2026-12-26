@@ -22,26 +22,24 @@
   "sideEffects": false,
   "scripts": {
     "build": "gulp build",
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "test": "vitest",
     "prepare": "is-ci || husky"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.26.9",
-    "@commitlint/cli": "^19.8.0",
-    "@commitlint/config-conventional": "^19.8.0",
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "eslint": "^9.23.0",
-    "eslint-config-pegasus": "^6.0.2",
-    "gulp": "^5.0.0",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "gulp": "^5.0.1",
     "gulp-plugin-terser": "^4.0.1",
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
-    "lint-staged": "^15.5.0",
-    "publint": "^0.3.9",
-    "rollup": "^4.59.0",
-    "vitest": "^5.0.3"
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.99.0",
+    "publint": "^0.3.25",
+    "rollup": "^5.2.1",
+    "vitest": "^5.1.2"
   }
 }

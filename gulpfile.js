@@ -4,10 +4,25 @@ import fs from 'node:fs/promises';
 import gulp from 'gulp';
 import { rollup } from 'rollup';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
-import { babel } from '@rollup/plugin-babel';
+import { transformAsync } from '@babel/core';
 import terser from 'gulp-plugin-terser';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
+
+// Runs Babel (config from .babelrc.js) over each source module.
+const babel = function () {
+  return {
+    name: 'babel',
+    async transform(code, id) {
+      if (!/\.[cm]?js$/.test(id) || id.includes('node_modules')) {
+        return null;
+      }
+
+      const result = await transformAsync(code, { filename: id, sourceMaps: true });
+      return result ? { code: result.code, map: result.map } : null;
+    },
+  };
+};
 
 const cleanOutDir = async function () {
   await fs.rm(outDir, { recursive: true, force: true });
@@ -43,7 +58,7 @@ const compile = async function () {
     input: './index.js',
     plugins: [
       nodeResolve(),
-      babel({ babelHelpers: 'bundled' }),
+      babel(),
     ],
     external: ['lodash'],
   });
